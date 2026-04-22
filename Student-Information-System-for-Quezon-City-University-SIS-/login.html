@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QCU Enrollment System – Login</title>
+  <link rel="stylesheet" href="css/enrollee.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+</head>
+<body class="login-page">
+
+<!-- ── LEFT PANEL ─────────────────────────────────────────── -->
+<div class="left-panel">
+  <div class="lp-top">
+    <div class="brand">
+      <div class="brand-seal">QCU</div>
+      <div class="brand-text">
+        <h2>Quezon City<br/>University</h2>
+        <span>ENROLLMENT SYSTEM</span>
+      </div>
+    </div>
+    <div class="lp-headline">
+      <h1>Welcome to<br/>your <em>academic</em><br/>portal.</h1>
+      <p>Manage enrollments, track courses, and connect with your university — all in one place.</p>
+      <div class="lp-stats">
+        <div class="lp-stat"><div class="lp-stat-num">4</div><div class="lp-stat-label">Departments</div></div>
+        <div class="lp-stat"><div class="lp-stat-num">12</div><div class="lp-stat-label">Courses</div></div>
+        <div class="lp-stat"><div class="lp-stat-num">435</div><div class="lp-stat-label">Open Slots</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="lp-bottom">AY 2025–2026 • 1st Semester &nbsp;·&nbsp; All rights reserved.</div>
+</div>
+
+<!-- ── RIGHT PANEL ────────────────────────────────────────── -->
+<div class="right-panel">
+  <div class="login-box">
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tab-login"    onclick="switchMode('login')">Sign In</button>
+      <button class="mode-tab"        id="tab-register" onclick="switchMode('register')">Register</button>
+    </div>
+
+    <h2 id="form-heading">Sign in to your account</h2>
+    <p class="sub" id="form-sub">Choose your role and enter your credentials.</p>
+
+    <div class="error-msg" id="error-msg">Invalid credentials. Please try again.</div>
+
+    <div class="role-label">I AM A —</div>
+    <div class="role-cards">
+      <div class="role-card selected" data-role="enrollee"  onclick="selectRole(this)"><div class="role-icon">🎓</div><div class="role-name">Enrollee</div><div class="role-desc">New applicant</div></div>
+      <div class="role-card"          data-role="student"   onclick="selectRole(this)"><div class="role-icon">📚</div><div class="role-name">Student</div><div class="role-desc">Enrolled student</div></div>
+      <div class="role-card"          data-role="professor" onclick="selectRole(this)"><div class="role-icon">🏫</div><div class="role-name">Professor</div><div class="role-desc">Faculty member</div></div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="login-form">
+      <div class="field-group">
+        <label>EMAIL ADDRESS</label>
+        <input type="email" id="login-email" placeholder="your@qcu.edu.ph"/>
+      </div>
+      <div class="field-group">
+        <label>PASSWORD</label>
+        <input type="password" id="login-password" placeholder="••••••••"/>
+      </div>
+      <button class="btn-submit" onclick="handleLogin()">Sign In →</button>
+      <div class="form-footer">Don't have an account? <a onclick="switchMode('register')">Register here</a></div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="register-form" style="display:none;">
+      <div class="row-fields">
+        <div class="field-group"><label>FIRST NAME *</label><input type="text" id="reg-first" placeholder="Maria"/></div>
+        <div class="field-group"><label>LAST NAME *</label><input type="text"  id="reg-last"  placeholder="Santos"/></div>
+      </div>
+      <div class="field-group"><label>EMAIL ADDRESS *</label><input type="email" id="reg-email" placeholder="your@qcu.edu.ph"/></div>
+      <div class="row-fields">
+        <div class="field-group"><label>PASSWORD *</label><input type="password" id="reg-pass"    placeholder="••••••••"/></div>
+        <div class="field-group"><label>CONFIRM PASSWORD *</label><input type="password" id="reg-confirm" placeholder="••••••••"/></div>
+      </div>
+      <div class="field-group" id="employee-id-field" style="display:none;">
+        <label>EMPLOYEE ID</label>
+        <input type="text" id="reg-empid" placeholder="e.g. EMP-2025001"/>
+      </div>
+      <button class="btn-submit" onclick="handleRegister()">Create Account →</button>
+      <div class="form-footer">Already have an account? <a onclick="switchMode('login')">Sign in</a></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let selectedRole = 'enrollee';
+
+  function selectRole(el) {
+    document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedRole = el.dataset.role;
+    document.getElementById('employee-id-field').style.display = selectedRole === 'professor' ? 'block' : 'none';
+  }
+
+  function switchMode(mode) {
+    const isLogin = mode === 'login';
+    document.getElementById('login-form').style.display    = isLogin ? 'block' : 'none';
+    document.getElementById('register-form').style.display = isLogin ? 'none'  : 'block';
+    document.getElementById('tab-login').classList.toggle('active',    isLogin);
+    document.getElementById('tab-register').classList.toggle('active', !isLogin);
+    document.getElementById('form-heading').textContent = isLogin ? 'Sign in to your account' : 'Create your account';
+    document.getElementById('form-sub').textContent     = isLogin ? 'Choose your role and enter your credentials.' : 'Fill in your details to get started.';
+    document.getElementById('error-msg').classList.remove('visible');
+  }
+
+  function handleLogin() {
+    // TODO: Replace with POST /api/auth/login when backend is ready
+    const destinations = {
+      enrollee:  'pages/enrollee-portal.html',
+      student:   'pages/student-portal.html',
+      professor: 'pages/ProfessorUI.html'
+    };
+    window.location.href = destinations[selectedRole] || 'pages/enrollee-portal.html';
+  }
+
+  function handleRegister() {
+    const first   = document.getElementById('reg-first').value.trim();
+    const last    = document.getElementById('reg-last').value.trim();
+    const email   = document.getElementById('reg-email').value.trim();
+    const pass    = document.getElementById('reg-pass').value;
+    const confirm = document.getElementById('reg-confirm').value;
+
+    if (!first || !last || !email || !pass) { showError('Please fill in all required fields.'); return; }
+    if (pass !== confirm) { showError('Passwords do not match.'); return; }
+
+    // TODO: Replace with POST /api/auth/register when backend is ready
+    window.location.href = 'pages/enrollee-portal.html';
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('error-msg');
+    el.textContent = msg;
+    el.classList.add('visible');
+  }
+</script>
+</body>
+</html>

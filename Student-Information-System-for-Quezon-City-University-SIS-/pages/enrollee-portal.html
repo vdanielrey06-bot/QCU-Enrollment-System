@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QCU – Enrollee Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/enrollee.css"/>
+<style>
+/* --- CORE CSS-ONLY NAVIGATION LOGIC --- */
+
+/* 1. Hide all pages by default */
+.page { 
+    display: none; 
+}
+
+/* 2. Show the Overview by default */
+#section-overview { 
+    display: flex; 
+}
+
+/* 3. Show a section when its ID is targeted in the URL */
+#section-apply:target, 
+#section-requirements:target, 
+#section-status:target { 
+    display: flex !important; 
+}
+
+/* 4. HIDE the Overview if any other section is currently targeted */
+#section-apply:target ~ #section-overview,
+#section-requirements:target ~ #section-overview,
+#section-status:target ~ #section-overview {
+    display: none !important;
+}
+
+/* --- UI STYLING --- */
+.logo-title, .logo-sub { margin-left: 10px; }
+.logs{ width: 60px; height: 60px; }
+.status-chip { display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600; }
+.step-track { display:flex;flex-direction:column;gap:0; }
+.step-track-item { display:flex;gap:16px;position:relative; }
+.step-track-item:not(:last-child)::after { content:'';position:absolute;left:15px;top:32px;width:2px;height:calc(100% - 4px);background:var(--border); }
+.step-dot { width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:2px solid var(--border);background:#fff;color:var(--text-muted);position:relative;z-index:1; }
+.step-dot.done { background:var(--sidebar-bg);border-color:var(--sidebar-bg);color:#fff; }
+.step-dot.active { background:var(--accent);border-color:var(--accent);color:#fff; }
+.step-content { padding-bottom:22px; }
+.notice-box { background:#fffbf0;border:1.5px solid rgba(201,168,76,0.3);border-radius:10px;padding:16px 18px;font-size:13px;color:#7a6020; }
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-circle">
+      <img src="C:\Users\jimuel\Downloads\student portal qcu-20260404T134020Z-1-001\student portal qcu\New folder\QCU_Logo_2019 (2).png" alt="" class="logs">
+    </div>
+    <div class="logo-text">
+      <span class="logo-title">Quezon City<br/>University</span>
+      <span class="logo-sub">ENROLLEE PORTAL</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">MAIN</div>
+    <a href="#" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Overview
+    </a>
+
+    <a href="#section-apply" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+      Apply for Enrollment
+    </a>
+    <a href="#section-requirements" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Requirements
+    </a>
+    <a href="#section-status" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Application Status
+    </a>
+    <div class="nav-section-label">ACCOUNT</div>
+    <a href="login.html" class="nav-item">Sign Out</a>
+  </nav>
+  <div class="sidebar-footer">AY 2025–2026 • 1st Sem</div>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <h1 class="page-title">Enrollee Portal</h1>
+    <div class="topbar-right">
+      <span class="semester-badge">1st Semester 2025–26</span>
+      <div class="avatar">?</div>
+    </div>
+  </header>
+  
+  <!-- APPLY -->
+  <section class="page" id="section-apply">
+    <div class="card form-card">
+      <h2 class="card-title" style="margin-bottom:6px;">Enrollment Application Form</h2>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:28px;">Fill out all required fields marked with *</p>
+
+      <div class="form-section-label">PERSONAL INFORMATION</div>
+      <div class="form-row">
+        <div class="form-group"><label>FIRST NAME *</label><input type="text" id="app-first" placeholder="e.g. Jimuel"/></div>
+        <div class="form-group"><label>LAST NAME *</label><input type="text" id="app-last" placeholder="e.g. Japitana"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>DATE OF BIRTH *</label><input type="date" id="app-dob"/></div>
+        <div class="form-group"><label>CONTACT NUMBER</label><input type="text" id="app-contact" placeholder="09XXXXXXXXX"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full"><label>HOME ADDRESS *</label><input type="text" id="app-address" placeholder="Street, Barangay, City"/></div>
+      </div>
+
+      <div class="form-section-label" style="margin-top:24px;">ACADEMIC INFORMATION</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>PREFERRED DEPARTMENT *</label>
+          <select id="app-dept">
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Business Administration</option>
+            <option>Education</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>APPLICANT TYPE *</label>
+          <select id="app-type">
+            <option>Freshman</option>
+            <option>Transferee</option>
+            <option>Irregular</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>PREVIOUS SCHOOL</label><input type="text" id="app-school" placeholder="e.g. QC Science High School"/></div>
+        <div class="form-group"><label>YEAR GRADUATED</label><input type="date" id="app-gpa" placeholder="e.g. march 2024"/></div>
+      </div>
+
+      <div class="form-actions">
+        <span></span>
+        <button class="btn-primary" onclick="submitApplication()">Submit Application →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section class="page" id="section-requirements">
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Document Requirements</h2></div>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px;">Please prepare and bring the following documents to the Registrar's Office.</p>
+      <table class="data-table">
+        <thead><tr><th>#</th><th>DOCUMENT</th><th>COPIES</th><th>STATUS</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--text-muted);">1</td><td style="font-weight:600;">Form 138 (Report Card)</td><td>1 original</td><td><span class="badge Completed">Completed</span></td></tr>
+          <tr><td style="color:var(--text-muted);">2</td><td style="font-weight:600;">PSA Birth Certificate</td><td>1 original + 1 photocopy</td><td><span class="badge pending">Pending</span></td></tr>
+          <tr><td style="color:var(--text-muted);">3</td><td style="font-weight:600;">Certificate of Good Moral Character</td><td>1 original</td><td><span class="badge Completed">Completed</span></td></tr>
+          <tr><td style="color:var(--text-muted);">4</td><td style="font-weight:600;">2×2 ID Photos</td><td>4 pieces</td><td><span class="badge Completed">Completed</span></td></tr>
+          <tr><td style="color:var(--text-muted);">5</td><td style="font-weight:600;">Medical Certificate</td><td>1 original</td><td><span class="badge Completed">Completed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<section class="page" id="section-overview">
+    <div class="notice-box">
+      👋 <strong>Welcome, Enrollee!</strong> Complete the steps below to finalize your enrollment.
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px; width: 100%;">
+      <div class="stat-card dark">
+        <div class="stat-label">APPLICATION STATUS</div>
+        <div class="stat-value">🟡 Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ENROLLMENT DEADLINE</div>
+        <div class="stat-value">Apr 30</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <section class="page" id="section-status">
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Application Status</h2></div>
+      <div style="padding:20px 0;text-align:center;">
+        <div style="font-size:48px;margin-bottom:16px;">🟡</div>
+        <div style="font-size:20px;font-weight:700;font-family:'DM Serif Display',serif;margin-bottom:8px;">Application Successfully Submitted! </div>
+        <div style="color:var(--text-muted);font-size:13.5px;max-width:320px;margin:0 auto;line-height:1.7;">
+          Your application has been submitted. Please complete the remaining Requirements later.<a href="#" onclick="showSection('apply')" style="color:var(--text);font-weight:600;text-decoration:underline;"><br>Application Form</a></br>
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary1"><a href="StudentPortal.html">Continue As Student</a></button>
+
+  </section>
+</main>
+
+
+</body>
+</html>

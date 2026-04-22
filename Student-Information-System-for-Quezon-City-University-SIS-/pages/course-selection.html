@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QCU Enrollment System – Course Selection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="enrollee.css"/>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-circle">
+    <img src="C:\Users\jimuel\Downloads\student portal qcu-20260404T134020Z-1-001\student portal qcu\New folder\QCU_Logo_2019 (2).png" alt="" class="logs">
+    </div>
+    <div class="logo-text">
+      <span class="logo-title">Quezon City<br/>University</span>
+      <span class="logo-sub">ENROLLMENT SYSTEM</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">MAIN</div>
+    <a href="dashboard.html" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </a>
+    <a href="enrollment-list.html" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      Enrollment List
+    </a>
+    <div class="nav-section-label">ENROLLMENT</div>
+    <a href="register-student.html" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Register Student
+    </a>
+    <a href="course-selection.html" class="nav-item active">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Course Selection
+    </a>
+  </nav>
+  <div class="sidebar-footer">AY 2025–2026 • 1st Sem</div>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <h1 class="page-title">Course Selection</h1>
+    <div class="topbar-right">
+      <span class="semester-badge">1st Semester 2025–26</span>
+      <div class="avatar">AD</div>
+    </div>
+  </header>
+
+  <section class="page active">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Available Courses</h2>
+        <div class="filter-bar" style="margin-bottom:0;">
+          <select class="filter-select" id="filter-course-dept">
+            <option value="">All Departments</option>
+            <option value="CS">CS</option>
+            <option value="BSIT">BSIT</option>
+            <option value="BSBA">BSBA</option>
+            <option value="BSED">BSED</option>
+          </select>
+        </div>
+      </div>
+      <p style="color:var(--text-muted);margin-bottom:20px;font-size:13.5px;">Select courses for enrolled students. Available slots update in real time.</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>COURSE CODE</th><th>COURSE NAME</th><th>DEPARTMENT</th><th>UNITS</th><th>SLOTS LEFT</th><th>ACTION</th>
+          </tr>
+        </thead>
+        <tbody id="course-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="shared.js"></script>
+<script>
+  function renderCourses() {
+    const deptFilter = document.getElementById('filter-course-dept').value;
+    const courses = loadCourses();
+    const tbody = document.getElementById('course-table-body');
+    tbody.innerHTML = '';
+
+    const filtered = courses.filter(c => !deptFilter || c.dept === deptFilter);
+
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--text-muted);">No courses found.</td></tr>`;
+      return;
+    }
+
+    filtered.forEach(c => {
+      const idx = courses.indexOf(c);
+      const low = c.slots < 10;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="font-weight:700;color:var(--text-muted);font-size:12.5px;">${c.code}</td>
+        <td style="font-weight:600;">${c.name}</td>
+        <td><span class="dept-tag">${c.dept}</span></td>
+        <td>${c.units} units</td>
+        <td>
+          <span style="font-weight:600;color:${low?'var(--danger)':'var(--enrolled-text)'};">${c.slots}</span>
+          <span style="color:var(--text-muted);font-size:12px;"> slots</span>
+        </td>
+        <td>
+          ${c.slots > 0
+            ? `<button class="btn-sm btn-enroll" onclick="enrollCourse(${idx})">+ Enroll</button>`
+            : `<span style="font-size:12px;color:var(--danger);font-weight:600;">Full</span>`}
+        </td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function enrollCourse(idx) {
+    const courses = loadCourses();
+    if (courses[idx].slots <= 0) { showToast('No slots available.'); return; }
+    courses[idx].slots--;
+    saveCourses(courses);
+    showToast(`Enrolled in ${courses[idx].name}!`);
+    renderCourses();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  document.getElementById('filter-course-dept').addEventListener('change', renderCourses);
+  renderCourses();
+</script>
+<script src="../js/shared.js"></script>
+</body>
+</html>

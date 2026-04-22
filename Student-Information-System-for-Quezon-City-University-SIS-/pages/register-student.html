@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QCU Enrollment System – Register Student</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="enrollee.css"/>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-circle">
+    <img src="C:\Users\jimuel\Downloads\student portal qcu-20260404T134020Z-1-001\student portal qcu\New folder\QCU_Logo_2019 (2).png" alt="" class="logs">
+    </div>
+    <div class="logo-text">
+      <span class="logo-title">Quezon City<br/>University</span>
+      <span class="logo-sub">ENROLLMENT SYSTEM</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">MAIN</div>
+    <a href="dashboard.html" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </a>
+    <a href="enrollment-list.html" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      Enrollment List
+    </a>
+    <div class="nav-section-label">ENROLLMENT</div>
+    <a href="register-student.html" class="nav-item active">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Register Student
+    </a>
+    <a href="course-selection.html" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Course Selection
+    </a>
+  </nav>
+  <div class="sidebar-footer">AY 2025–2026 • 1st Sem</div>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <h1 class="page-title">Register Student</h1>
+    <div class="topbar-right">
+      <span class="semester-badge">1st Semester 2025–26</span>
+      <div class="avatar">AD</div>
+    </div>
+  </header>
+
+  <section class="page active">
+    <div class="card form-card">
+      <h2 class="card-title" style="margin-bottom:28px;">New Student Registration</h2>
+
+      <div class="stepper">
+        <div class="step active" id="step-1-indicator">
+          <div class="step-circle">1</div>
+          <span class="step-label">Personal Info</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-2-indicator">
+          <div class="step-circle">2</div>
+          <span class="step-label">Academic Info</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-3-indicator">
+          <div class="step-circle">3</div>
+          <span class="step-label">Confirmation</span>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="form-step active" id="form-step-1">
+        <div class="form-section-label">PERSONAL INFORMATION</div>
+        <div class="form-row">
+          <div class="form-group"><label>FIRST NAME *</label><input type="text" id="reg-firstname" placeholder="e.g. Jimuel"/></div>
+          <div class="form-group"><label>LAST NAME *</label><input type="text" id="reg-lastname" placeholder="e.g. Japitana"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>MIDDLE NAME</label><input type="text" id="reg-middlename" placeholder="e.g. Reyes"/></div>
+          <div class="form-group"><label>DATE OF BIRTH *</label><input type="date" id="reg-dob"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>EMAIL *</label><input type="email" id="reg-email" placeholder="e.g. maria@uq.edu.ph"/></div>
+          <div class="form-group"><label>CONTACT NUMBER</label><input type="text" id="reg-contact" placeholder="e.g. 09171234567"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full"><label>ADDRESS</label><input type="text" id="reg-address" placeholder="Street, Barangay, City"/></div>
+        </div>
+        <div class="form-actions">
+          <span></span>
+          <button class="btn-primary" onclick="goToStep(2)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="form-step" id="form-step-2">
+        <div class="form-section-label">ACADEMIC INFORMATION</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>DEPARTMENT *</label>
+            <select id="reg-dept">
+              <option>Computer Science</option>
+              <option selected>Information Technology</option>
+              <option>Business Administration</option>
+              <option>Education</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>YEAR LEVEL *</label>
+            <select id="reg-year">
+              <option>1st Year</option>
+              <option selected>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>SCHOLARSHIP / GRANT</label>
+            <select id="reg-scholarship">
+              <option>None</option>
+              <option>Academic Scholar</option>
+              <option>Financial Assistance</option>
+              <option>Sports Scholar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>STUDENT TYPE</label>
+            <select id="reg-student-type">
+              <option>Regular</option>
+              <option>Irregular</option>
+              <option>Transferee</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-section-label" style="margin-top:24px;">GUARDIAN / EMERGENCY CONTACT</div>
+        <div class="form-row">
+          <div class="form-group"><label>GUARDIAN NAME</label><input type="text" id="reg-guardian" placeholder="Full name"/></div>
+          <div class="form-group"><label>RELATIONSHIP</label><input type="text" id="reg-relationship" placeholder="e.g. Father"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>GUARDIAN CONTACT</label><input type="text" id="reg-guardian-contact" placeholder="e.g. 09171234567"/></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-outline" onclick="goToStep(1)">← Back</button>
+          <button class="btn-primary" onclick="goToStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="form-step" id="form-step-3">
+        <div class="form-section-label">REVIEW & CONFIRM</div>
+        <div class="confirm-grid" id="confirm-details"></div>
+        <div class="form-actions">
+          <button class="btn-outline" onclick="goToStep(2)">← Back</button>
+          <button class="btn-primary" onclick="submitRegistration()">Submit Registration</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="shared.js"></script>
+<script>
+  const deptFull = {
+    'Computer Science': 'CS',
+    'Information Technology': 'BSIT',
+    'Business Administration': 'BSBA',
+    'Education': 'BSED'
+  };
+
+  function goToStep(step) {
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById(`form-step-${step}`).classList.add('active');
+    for (let i = 1; i <= 3; i++) {
+      const ind = document.getElementById(`step-${i}-indicator`);
+      const circle = ind.querySelector('.step-circle');
+      ind.classList.remove('active', 'done');
+      if (i < step) { ind.classList.add('done'); circle.textContent = '✓'; }
+      else if (i === step) { ind.classList.add('active'); circle.textContent = i; }
+      else { circle.textContent = i; }
+    }
+    if (step === 3) buildConfirmation();
+  }
+
+  function buildConfirmation() {
+    const dept = document.getElementById('reg-dept').value;
+    const data = [
+      ['First Name', document.getElementById('reg-firstname').value||'—'],
+      ['Last Name', document.getElementById('reg-lastname').value||'—'],
+      ['Middle Name', document.getElementById('reg-middlename').value||'—'],
+      ['Date of Birth', document.getElementById('reg-dob').value||'—'],
+      ['Email', document.getElementById('reg-email').value||'—'],
+      ['Contact', document.getElementById('reg-contact').value||'—'],
+      ['Address', document.getElementById('reg-address').value||'—'],
+      ['Department', dept],
+      ['Year Level', document.getElementById('reg-year').value],
+      ['Scholarship', document.getElementById('reg-scholarship').value],
+      ['Student Type', document.getElementById('reg-student-type').value],
+      ['Guardian', document.getElementById('reg-guardian').value||'—'],
+      ['Relationship', document.getElementById('reg-relationship').value||'—'],
+      ['Guardian Contact', document.getElementById('reg-guardian-contact').value||'—'],
+    ];
+    document.getElementById('confirm-details').innerHTML = data.map(([l,v]) =>
+      `<div class="confirm-item"><span class="confirm-label">${l.toUpperCase()}</span><span class="confirm-value">${v}</span></div>`
+    ).join('');
+  }
+
+  function submitRegistration() {
+    const firstName = document.getElementById('reg-firstname').value.trim();
+    const lastName  = document.getElementById('reg-lastname').value.trim();
+    const email     = document.getElementById('reg-email').value.trim();
+    if (!firstName || !lastName || !email) { showToast('Please fill in all required fields.'); return; }
+
+    const students = loadStudents();
+    const newId = `UQ-${2025000 + students.length + 1}`;
+    const dept  = document.getElementById('reg-dept').value;
+
+    students.push({
+      id: newId, firstName, lastName,
+      middleName: document.getElementById('reg-middlename').value.trim(),
+      email, contact: document.getElementById('reg-contact').value.trim(),
+      dept: deptFull[dept]||'CS',
+      year: document.getElementById('reg-year').value,
+      units: 6, status: 'Enrolled',
+      date: new Date().toISOString().slice(0,10),
+      scholarship: document.getElementById('reg-scholarship').value,
+      studentType: document.getElementById('reg-student-type').value,
+      guardian: document.getElementById('reg-guardian').value.trim(),
+      relationship: document.getElementById('reg-relationship').value.trim(),
+      guardianContact: document.getElementById('reg-guardian-contact').value.trim(),
+      address: document.getElementById('reg-address').value.trim()
+    });
+
+    saveStudents(students);
+    showToast(`${firstName} ${lastName} registered! ID: ${newId}`);
+    setTimeout(() => window.location.href = 'enrollment-list.html', 1400);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+</script>
+</body>
+</html>

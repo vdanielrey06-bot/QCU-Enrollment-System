@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QCU Enrollment System – Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="enrollee.css"/>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-circle">
+    <img src="C:\Users\jimuel\Downloads\student portal qcu-20260404T134020Z-1-001\student portal qcu\New folder\QCU_Logo_2019 (2).png" alt="" class="logs">
+    </div>
+    <div class="logo-text">
+      <span class="logo-title">Quezon City<br/>University</span>
+      <span class="logo-sub">ENROLLMENT SYSTEM</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">MAIN</div>
+    <a href="dashboard.html" class="nav-item active">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </a>
+    <a href="enrollment-list.html" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      Enrollment List
+    </a>
+    <div class="nav-section-label">ENROLLMENT</div>
+    <a href="register-student.html" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Register Student
+    </a>
+    <a href="course-selection.html" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Course Selection
+    </a>
+  </nav>
+  <div class="sidebar-footer">AY 2025–2026 • 1st Sem</div>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <h1 class="page-title">Dashboard</h1>
+    <div class="topbar-right">
+      <span class="semester-badge">1st Semester 2025–26</span>
+      <div class="avatar">AD</div>
+    </div>
+  </header>
+
+  <section class="page active" id="page-dashboard">
+    <div class="stats-grid">
+      <div class="stat-card dark">
+        <div class="stat-label">TOTAL ENROLLED</div>
+        <div class="stat-value" id="stat-total">—</div>
+        <div class="stat-sub">Active this semester</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">AVAILABLE COURSES</div>
+        <div class="stat-value">12</div>
+        <div class="stat-sub">Across 4 departments</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">TOTAL SLOTS LEFT</div>
+        <div class="stat-value" id="stat-slots">—</div>
+        <div class="stat-sub">Across all subjects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">AVG UNITS / STUDENT</div>
+        <div class="stat-value" id="stat-avg">—</div>
+        <div class="stat-sub">Current load average</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Recent Enrollments</h2>
+        <a href="enrollment-list.html" class="btn-link">View All</a>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>STUDENT ID</th><th>NAME</th><th>YEAR LEVEL</th><th>UNITS</th><th>STATUS</th><th>DATE</th>
+          </tr>
+        </thead>
+        <tbody id="dashboard-table-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Department Enrollment Summary</h2>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>DEPARTMENT</th><th>ENROLLED</th><th>COURSES OFFERED</th><th>FILL RATE</th>
+          </tr>
+        </thead>
+        <tbody id="dept-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="shared.js"></script>
+<script>
+  const students = loadStudents();
+
+  // Stats
+  document.getElementById('stat-total').textContent = students.length;
+  const totalUnits = students.reduce((s, st) => s + st.units, 0);
+  document.getElementById('stat-avg').textContent = students.length ? (totalUnits / students.length).toFixed(1) : '0.0';
+  const courses = loadCourses();
+  document.getElementById('stat-slots').textContent = courses.reduce((s, c) => s + c.slots, 0);
+
+  // Recent Enrollments
+  const tbody = document.getElementById('dashboard-table-body');
+  [...students].reverse().forEach(s => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="color:var(--text-muted);font-size:12.5px;">${s.id}</td>
+      <td style="font-weight:600;">${s.lastName}, ${s.firstName}</td>
+      <td>${s.year}</td>
+      <td>${s.units}</td>
+      <td><span class="badge">${s.status}</span></td>
+      <td style="color:var(--text-muted);">${s.date}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  // Department Summary
+  const deptMap = { CS:'Computer Science', BSIT:'Information Tech', BSBA:'Business Admin', BSED:'Education' };
+  const deptData = {
+    'Computer Science': { enrolled:0, courses:4 },
+    'Information Tech': { enrolled:0, courses:3 },
+    'Business Admin':   { enrolled:0, courses:3 },
+    'Education':        { enrolled:0, courses:2 }
+  };
+  students.forEach(s => { const d = deptMap[s.dept]; if(deptData[d]) deptData[d].enrolled++; });
+
+  const tbody2 = document.getElementById('dept-table-body');
+  Object.entries(deptData).forEach(([dept, data]) => {
+    const pct = Math.max(Math.round((data.enrolled / (data.courses * 10)) * 100), 40);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="font-weight:600;">${dept}</td>
+      <td>${data.enrolled}</td>
+      <td>${data.courses}</td>
+      <td>
+        <div class="fill-bar-wrap">
+          <div class="fill-bar-bg"><div class="fill-bar-inner" style="width:${pct}%"></div></div>
+          <span class="fill-pct">${pct}%</span>
+        </div>
+      </td>`;
+    tbody2.appendChild(tr);
+  });
+</script>
+</body>
+</html>

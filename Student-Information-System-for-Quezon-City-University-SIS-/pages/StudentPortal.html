@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QCU – Student Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="studentportal.css"/>
+<style>
+    /* --- CSS-ONLY NAVIGATION LOGIC --- */
+    .page { display: none; } /* Hide all by default */
+
+    /* Default: Show Dashboard */
+    #section-dashboard { display: flex; flex-direction: column; }
+
+    /* Show target sections */
+    #section-attendance:target, 
+    #section-grades:target, 
+    #section-cor:target { 
+        display: flex !important; 
+        flex-direction: column;
+    }
+
+    /* Hide Dashboard if any other section is targeted */
+    #section-attendance:target ~ #section-dashboard,
+    #section-grades:target ~ #section-dashboard,
+    #section-cor:target ~ #section-dashboard {
+        display: none !important;
+    }
+
+    /* --- SPECIFIC UI STYLES --- */
+    .attendance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 10px; }
+    .att-card { background: var(--bg); padding: 15px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .att-num { font-size: 24px; font-weight: 700; color: var(--sidebar-bg); }
+    .att-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    
+    .cor-preview { 
+        background: white; border: 2px solid var(--sidebar-bg); padding: 40px; 
+        max-width: 800px; margin: 0 auto; position: relative; font-family: 'DM Sans', sans-serif;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .cor-header { text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    .cor-watermark { 
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg);
+        font-size: 80px; color: rgba(0,0,0,0.03); font-weight: 900; pointer-events: none; 
+    }
+    .grade-badge { display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:700; }
+    .grade-a { background:#e6f4ea;color:#2e7d52; }
+    .grade-b { background:#e8f0fe;color:#3a5bbd; }
+    .logs { width: 60px; height: 60px; }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-circle">
+      <img src="C:\Users\jimuel\Downloads\student portal qcu-20260404T134020Z-1-001\student portal qcu\New folder\QCU_Logo_2019 (2).png" alt="QCU" class="logs">
+    </div>
+    <div class="logo-text">
+      <span class="logo-title">Quezon City<br/>University</span>
+      <span class="logo-sub">STUDENT PORTAL</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">ACADEMICS</div>
+    <a href="#" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </a>
+    <a href="#section-attendance" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      View Attendance
+    </a>
+    <a href="#section-grades" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      View Grades
+    </a>
+    <a href="#section-cor" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      View & Download COR
+    </a>
+    <div class="nav-section-label">ACCOUNT</div>
+    <a href="login.html" class="nav-item">Sign Out</a>
+  </nav>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <h1 class="page-title">Portal</h1>
+    <div class="topbar-right">
+      <span class="semester-badge">1st Semester 2025–26</span>
+      <div class="avatar">S</div>
+    </div>
+  </header>
+
+  <section class="page" id="section-attendance">
+    <div class="card">
+        <div class="card-header"><h2 class="card-title">Attendance Monitoring</h2></div>
+        <table class="data-table">
+            <thead><tr><th>COURSE CODE</th><th>SUBJECT</th><th>PRESENT</th><th>ABSENT</th><th>REMARKS</th></tr></thead>
+            <tbody>
+                <tr><td>CS201</td><td>Data Structures</td><td>24</td><td>0</td><td><span class="badge">Consistent</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+  </section>
+
+  <section class="page" id="section-grades">
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Academic Performance</h2><span class="semester-badge">GWA: 1.45</span></div>
+      <table class="data-table">
+        <thead><tr><th>CODE</th><th>SUBJECT</th><th>UNITS</th><th>FINAL GRADE</th></tr></thead>
+        <tbody>
+          <tr><td>CS201</td><td>Data Structures</td><td>3</td><td><span class="grade-badge grade-a">1.25</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="page" id="section-cor">
+    <div style="text-align:right; margin-bottom: 15px;">
+        <button class="btn-primary" onclick="window.print()">Download PDF / Print COR</button>
+    </div>
+    <div class="cor-preview">
+        <div class="cor-watermark">OFFICIAL COPY</div>
+        <div class="cor-header">
+            <h2>QUEZON CITY UNIVERSITY</h2>
+            <h3>CERTIFICATE OF REGISTRATION</h3>
+        </div>
+        </div>
+  </section>
+
+  <section class="page" id="section-dashboard">
+    <div class="stats-grid">
+      <div class="stat-card dark">
+        <div class="stat-label">STUDENT ID</div>
+        <div class="stat-value">24-1819</div>
+        <div class="stat-sub">Jimuel Juarez Japitana</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ATTENDANCE RATE</div>
+        <div class="stat-value">98%</div>
+        <div class="stat-sub">Excellent standing</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
